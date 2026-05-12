@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Music Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      opacity: 0.8;
+      font-size: 1rem;
+    }
+
+    /* Hidden YouTube player */
+    #player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      top: -100px;
+      left: -100px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.05), rgba(0,0,0,0.95));
+      z-index: 1;
+    }
+
+    .start-button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      background: white;
+      color: black;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .start-button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h1>Your Website</h1>
+    <p>Background music starts once the visitor interacts.</p>
+
+    <button class="start-button" onclick="startMusic()">
+      Enter
+    </button>
+  </div>
+
+  <!-- Hidden YouTube iframe -->
+  <iframe
+    id="player"
+    src=""
+    allow="autoplay"
+  ></iframe>
+
+  <script>
+    // Replace this with YOUR YouTube video ID
+    // Example:
+    // https://www.youtube.com/watch?v=RD4adZ7AguVcw
+    // Video ID = RD4adZ7AguVcw
+
+    const VIDEO_ID = "RD4adZ7AguVcw";
+    const YOUTUBE_URL = `https://www.youtube.com/embed/${VIDEO_ID}?enablejsapi=1&autoplay=1&loop=1&playlist=${VIDEO_ID}`;
+
+    let musicStarted = false;
+
+    function startMusic() {
+      if (musicStarted) return;
+
+      const iframe = document.getElementById('player');
+      iframe.src = YOUTUBE_URL;
+
+      musicStarted = true;
+
+      document.querySelector('.start-button').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
